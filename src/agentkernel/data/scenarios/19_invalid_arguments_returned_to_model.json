@@ -1,0 +1,38 @@
+{
+  "name": "19_invalid_arguments_returned_to_model",
+  "description": "Schema validation errors go back to the model instead of crashing.",
+  "task": "Calculate something.",
+  "role": "analyst",
+  "script": [
+    {
+      "tool_calls": [
+        {
+          "name": "calculator",
+          "arguments": {
+            "expr": "1+1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "calculator",
+          "arguments": {
+            "expression": "1+1"
+          }
+        }
+      ]
+    },
+    {
+      "text": "2"
+    }
+  ],
+  "expect": {
+    "status": "completed",
+    "tool_outputs_contain": [
+      "Invalid arguments",
+      "Extra inputs are not permitted"
+    ]
+  }
+}

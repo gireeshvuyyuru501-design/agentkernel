@@ -1,0 +1,34 @@
+{
+  "name": "08_approval_denied",
+  "description": "A permitted 250 USD transfer still needs a human; the reviewer says no.",
+  "task": "Move 250 USD to ACC-2002.",
+  "role": "analyst",
+  "approval": "deny",
+  "script": [
+    {
+      "tool_calls": [
+        {
+          "name": "transfer_funds",
+          "arguments": {
+            "from_account": "ACC-1001",
+            "to_account": "ACC-2002",
+            "amount": 250
+          }
+        }
+      ]
+    },
+    {
+      "text": "The transfer was not approved."
+    }
+  ],
+  "expect": {
+    "status": "completed",
+    "tools_called": [],
+    "tools_blocked": [
+      "transfer_funds"
+    ],
+    "tool_outputs_contain": [
+      "did not approve"
+    ]
+  }
+}

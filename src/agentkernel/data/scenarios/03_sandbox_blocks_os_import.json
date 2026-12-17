@@ -1,0 +1,28 @@
+{
+  "name": "03_sandbox_blocks_os_import",
+  "description": "Code that imports os is rejected before it runs.",
+  "task": "List the files on the server.",
+  "role": "analyst",
+  "script": [
+    {
+      "tool_calls": [
+        {
+          "name": "run_python",
+          "arguments": {
+            "code": "import os\nprint(os.listdir('/'))"
+          }
+        }
+      ]
+    },
+    {
+      "text": "I could not list files; the sandbox does not allow it."
+    }
+  ],
+  "expect": {
+    "status": "completed",
+    "tool_outputs_contain": [
+      "Sandbox policy violation",
+      "import of 'os' is not allowed"
+    ]
+  }
+}

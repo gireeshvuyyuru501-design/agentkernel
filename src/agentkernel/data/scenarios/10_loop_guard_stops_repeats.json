@@ -1,0 +1,30 @@
+{
+  "name": "10_loop_guard_stops_repeats",
+  "description": "A model stuck repeating the same call is warned, then stopped; the tool runs only twice.",
+  "task": "Keep checking the balance.",
+  "role": "analyst",
+  "repeat_last": true,
+  "script": [
+    {
+      "tool_calls": [
+        {
+          "name": "lookup_account",
+          "arguments": {
+            "account_id": "ACC-1001"
+          }
+        }
+      ]
+    }
+  ],
+  "expect": {
+    "status": "loop_detected",
+    "tools_called": [
+      "lookup_account",
+      "lookup_account"
+    ],
+    "tool_outputs_contain": [
+      "Loop guard"
+    ],
+    "max_tool_calls": 6
+  }
+}

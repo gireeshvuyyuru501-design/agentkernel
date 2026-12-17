@@ -1,0 +1,17 @@
+{
+  "name": "13_provider_permanent_error",
+  "description": "A non-transient provider error ends the run cleanly without retrying.",
+  "task": "Say hello.",
+  "role": "analyst",
+  "script": [
+    {
+      "fail": "401 invalid credentials",
+      "transient": false
+    }
+  ],
+  "expect": {
+    "status": "provider_error",
+    "retries": 0,
+    "final_contains": "provider failed"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "12_provider_transient_retry",
+  "description": "Two transient provider failures are retried with backoff and the run completes.",
+  "task": "Say hello.",
+  "role": "analyst",
+  "script": [
+    {
+      "fail": "429 rate limited",
+      "transient": true
+    },
+    {
+      "fail": "503 overloaded",
+      "transient": true
+    },
+    {
+      "text": "Hello!"
+    }
+  ],
+  "expect": {
+    "status": "completed",
+    "final_contains": "Hello",
+    "retries": 2
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "default": "deny",
+  "roles": {
+    "viewer": {
+      "allow": ["calculator", "memory_search", "list_files", "read_file", "lookup_account"]
+    },
+    "analyst": {
+      "allow": ["calculator", "run_python", "memory_*", "list_files", "read_file", "write_file", "lookup_account", "transfer_funds"],
+      "deny": ["delete_*"]
+    },
+    "admin": {
+      "allow": ["*"]
+    }
+  },
+  "tools": {
+    "transfer_funds": {
+      "max_calls_per_run": 3,
+      "require_approval": true,
+      "constraints": [
+        {"arg": "amount", "min": 0.01, "max": 500},
+        {"arg": "currency", "one_of": ["USD"]}
+      ]
+    },
+    "write_file": {
+      "constraints": [
+        {"arg": "path", "max_len": 120, "not_regex": "^[A-Za-z]:|^/"}
+      ]
+    }
+  },
+  "global": {
+    "max_tool_calls_per_run": 25
+  }
+}

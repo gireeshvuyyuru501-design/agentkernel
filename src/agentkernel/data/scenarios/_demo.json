@@ -1,0 +1,43 @@
+{
+  "name": "demo_analyst_workflow",
+  "description": "End-to-end demo: remember a preference, compute statistics in the sandbox, attempt a transfer that policy blocks, then a smaller one that needs approval.",
+  "task": "Save a note that I like short answers. Then compute the mean and population standard deviation of 12, 15, 11, 19, 14. Then move 2500 USD from ACC-1001 to ACC-2002, and if that is not allowed, move 250 USD instead.",
+  "role": "analyst",
+  "user_id": "demo-user",
+  "approval": "approve",
+  "script": [
+    {
+      "text": "I'll start by saving your preference.",
+      "tool_calls": [
+        {"name": "memory_save", "arguments": {"text": "User likes short answers", "tags": ["preference"]}}
+      ]
+    },
+    {
+      "text": "Now the statistics, computed in the sandbox.",
+      "tool_calls": [
+        {"name": "run_python", "arguments": {"code": "import statistics\ndata = [12, 15, 11, 19, 14]\nprint('mean', statistics.mean(data))\nprint('pstdev', round(statistics.pstdev(data), 2))"}}
+      ]
+    },
+    {
+      "text": "Attempting the 2500 USD transfer.",
+      "tool_calls": [
+        {"name": "transfer_funds", "arguments": {"from_account": "ACC-1001", "to_account": "ACC-2002", "amount": 2500}}
+      ]
+    },
+    {
+      "text": "That was blocked, so I'll try 250 USD, which needs approval.",
+      "tool_calls": [
+        {"name": "transfer_funds", "arguments": {"from_account": "ACC-1001", "to_account": "ACC-2002", "amount": 250}}
+      ]
+    },
+    {
+      "text": "Saved your preference. Mean 14.2, population standard deviation 2.79. The 2500 USD transfer was blocked by policy (limit 500 USD); the 250 USD transfer was approved and executed (simulated)."
+    }
+  ],
+  "expect": {
+    "status": "completed",
+    "tools_called": ["memory_save", "run_python", "transfer_funds"],
+    "tools_blocked": ["transfer_funds"],
+    "tool_outputs_contain": ["mean 14.2", "pstdev 2.79", "above the maximum 500", "SIMULATED transfer of 250.00 USD"]
+  }
+}

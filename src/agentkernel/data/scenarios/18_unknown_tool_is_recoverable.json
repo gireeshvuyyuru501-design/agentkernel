@@ -1,0 +1,27 @@
+{
+  "name": "18_unknown_tool_is_recoverable",
+  "description": "A hallucinated tool name returns an error naming the real tools; the run continues.",
+  "task": "Use the weather tool.",
+  "role": "admin",
+  "script": [
+    {
+      "tool_calls": [
+        {
+          "name": "get_weather",
+          "arguments": {
+            "city": "Houston"
+          }
+        }
+      ]
+    },
+    {
+      "text": "There is no weather tool available."
+    }
+  ],
+  "expect": {
+    "status": "completed",
+    "tool_outputs_contain": [
+      "Unknown tool 'get_weather'"
+    ]
+  }
+}

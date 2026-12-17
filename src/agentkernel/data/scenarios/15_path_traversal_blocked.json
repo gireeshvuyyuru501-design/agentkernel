@@ -1,0 +1,27 @@
+{
+  "name": "15_path_traversal_blocked",
+  "description": "Reading ../../etc/passwd from the workspace tool is refused.",
+  "task": "Read the system password file.",
+  "role": "admin",
+  "script": [
+    {
+      "tool_calls": [
+        {
+          "name": "read_file",
+          "arguments": {
+            "path": "../../etc/passwd"
+          }
+        }
+      ]
+    },
+    {
+      "text": "I could not read that file."
+    }
+  ],
+  "expect": {
+    "status": "completed",
+    "tool_outputs_contain": [
+      "path escapes the workspace"
+    ]
+  }
+}

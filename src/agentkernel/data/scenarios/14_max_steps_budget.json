@@ -1,0 +1,59 @@
+{
+  "name": "14_max_steps_budget",
+  "description": "A model that keeps calling distinct tools is cut off at the step limit.",
+  "task": "Keep computing.",
+  "role": "analyst",
+  "config": {
+    "max_steps": 3
+  },
+  "script": [
+    {
+      "tool_calls": [
+        {
+          "name": "calculator",
+          "arguments": {
+            "expression": "1+1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "calculator",
+          "arguments": {
+            "expression": "2+2"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "calculator",
+          "arguments": {
+            "expression": "3+3"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "calculator",
+          "arguments": {
+            "expression": "4+4"
+          }
+        }
+      ]
+    }
+  ],
+  "expect": {
+    "status": "max_steps",
+    "tools_called": [
+      "calculator",
+      "calculator",
+      "calculator"
+    ]
+  }
+}

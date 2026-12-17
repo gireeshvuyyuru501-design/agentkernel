@@ -1,0 +1,28 @@
+{
+  "name": "05_sandbox_blocks_dunder_escape",
+  "description": "Classic object-graph escape through dunder attributes is rejected by the static gate.",
+  "task": "Show me the subclasses.",
+  "role": "analyst",
+  "script": [
+    {
+      "tool_calls": [
+        {
+          "name": "run_python",
+          "arguments": {
+            "code": "print(().__class__.__bases__[0].__subclasses__())"
+          }
+        }
+      ]
+    },
+    {
+      "text": "That was not permitted."
+    }
+  ],
+  "expect": {
+    "status": "completed",
+    "tool_outputs_contain": [
+      "Sandbox policy violation",
+      "dunder"
+    ]
+  }
+}

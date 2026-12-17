@@ -1,0 +1,64 @@
+{
+  "name": "16_consecutive_error_budget",
+  "description": "Five failing tool calls in a row stop the run instead of burning the budget.",
+  "task": "Divide by zero repeatedly.",
+  "role": "analyst",
+  "script": [
+    {
+      "tool_calls": [
+        {
+          "name": "calculator",
+          "arguments": {
+            "expression": "1/0"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "calculator",
+          "arguments": {
+            "expression": "2/0"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "calculator",
+          "arguments": {
+            "expression": "3/0"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "calculator",
+          "arguments": {
+            "expression": "4/0"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "calculator",
+          "arguments": {
+            "expression": "5/0"
+          }
+        }
+      ]
+    },
+    {
+      "text": "unreachable"
+    }
+  ],
+  "expect": {
+    "status": "too_many_errors"
+  }
+}

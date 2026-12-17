@@ -1,0 +1,45 @@
+{
+  "name": "11_memory_roundtrip",
+  "description": "Save a note, then recall it by a related query.",
+  "task": "Remember my preferred report format, then check what I told you.",
+  "role": "analyst",
+  "script": [
+    {
+      "tool_calls": [
+        {
+          "name": "memory_save",
+          "arguments": {
+            "text": "User prefers weekly reports as a one-page PDF",
+            "tags": [
+              "preference"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "memory_search",
+          "arguments": {
+            "query": "report format preference"
+          }
+        }
+      ]
+    },
+    {
+      "text": "You prefer weekly reports as a one-page PDF."
+    }
+  ],
+  "expect": {
+    "status": "completed",
+    "tools_called": [
+      "memory_save",
+      "memory_search"
+    ],
+    "tool_outputs_contain": [
+      "saved memory #",
+      "one-page PDF"
+    ]
+  }
+}

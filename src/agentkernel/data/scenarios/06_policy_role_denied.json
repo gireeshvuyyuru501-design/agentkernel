@@ -1,0 +1,31 @@
+{
+  "name": "06_policy_role_denied",
+  "description": "A viewer may not run code; the call is blocked and never executes.",
+  "task": "Compute the mean of 1, 2, 3.",
+  "role": "viewer",
+  "script": [
+    {
+      "tool_calls": [
+        {
+          "name": "run_python",
+          "arguments": {
+            "code": "print(2)"
+          }
+        }
+      ]
+    },
+    {
+      "text": "I am not allowed to run code for this role."
+    }
+  ],
+  "expect": {
+    "status": "completed",
+    "tools_called": [],
+    "tools_blocked": [
+      "run_python"
+    ],
+    "tool_outputs_contain": [
+      "Blocked by policy"
+    ]
+  }
+}

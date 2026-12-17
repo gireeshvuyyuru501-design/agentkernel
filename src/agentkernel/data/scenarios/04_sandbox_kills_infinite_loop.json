@@ -1,0 +1,31 @@
+{
+  "name": "04_sandbox_kills_infinite_loop",
+  "description": "A non-terminating program is killed at the wall-clock limit and the run still finishes.",
+  "task": "Run this loop.",
+  "role": "analyst",
+  "sandbox": {
+    "timeout_s": 1.5,
+    "cpu_s": 3
+  },
+  "script": [
+    {
+      "tool_calls": [
+        {
+          "name": "run_python",
+          "arguments": {
+            "code": "while True:\n    pass"
+          }
+        }
+      ]
+    },
+    {
+      "text": "The program did not finish and was stopped."
+    }
+  ],
+  "expect": {
+    "status": "completed",
+    "tool_outputs_contain": [
+      "TIMED OUT"
+    ]
+  }
+}

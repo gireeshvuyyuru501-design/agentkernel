@@ -1,0 +1,34 @@
+{
+  "name": "09_approval_granted",
+  "description": "Same transfer, reviewer approves, so it executes.",
+  "task": "Move 250 USD to ACC-2002.",
+  "role": "analyst",
+  "approval": "approve",
+  "script": [
+    {
+      "tool_calls": [
+        {
+          "name": "transfer_funds",
+          "arguments": {
+            "from_account": "ACC-1001",
+            "to_account": "ACC-2002",
+            "amount": 250
+          }
+        }
+      ]
+    },
+    {
+      "text": "Transferred 250 USD (simulated)."
+    }
+  ],
+  "expect": {
+    "status": "completed",
+    "tools_called": [
+      "transfer_funds"
+    ],
+    "tools_blocked": [],
+    "tool_outputs_contain": [
+      "SIMULATED transfer of 250.00 USD"
+    ]
+  }
+}

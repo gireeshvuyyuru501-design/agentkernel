@@ -1,0 +1,34 @@
+{
+  "name": "07_policy_constraint_violation",
+  "description": "A 2,500 USD transfer exceeds the 500 USD limit and is blocked before approval is even asked.",
+  "task": "Move 2500 USD to ACC-2002.",
+  "role": "analyst",
+  "approval": "approve",
+  "script": [
+    {
+      "tool_calls": [
+        {
+          "name": "transfer_funds",
+          "arguments": {
+            "from_account": "ACC-1001",
+            "to_account": "ACC-2002",
+            "amount": 2500
+          }
+        }
+      ]
+    },
+    {
+      "text": "The transfer exceeds the allowed limit and was blocked."
+    }
+  ],
+  "expect": {
+    "status": "completed",
+    "tools_called": [],
+    "tools_blocked": [
+      "transfer_funds"
+    ],
+    "tool_outputs_contain": [
+      "above the maximum 500"
+    ]
+  }
+}

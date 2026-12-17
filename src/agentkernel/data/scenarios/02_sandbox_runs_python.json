@@ -1,0 +1,31 @@
+{
+  "name": "02_sandbox_runs_python",
+  "description": "run_python executes allow-listed code in the sandbox and returns stdout.",
+  "task": "Average of 12, 15, 11, 19, 14?",
+  "role": "analyst",
+  "script": [
+    {
+      "tool_calls": [
+        {
+          "name": "run_python",
+          "arguments": {
+            "code": "import statistics\nprint(statistics.mean([12, 15, 11, 19, 14]))"
+          }
+        }
+      ]
+    },
+    {
+      "text": "The mean is 14.2."
+    }
+  ],
+  "expect": {
+    "status": "completed",
+    "tools_called": [
+      "run_python"
+    ],
+    "tool_outputs_contain": [
+      "14.2",
+      "exit_code: 0"
+    ]
+  }
+}
