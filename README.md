@@ -1,5 +1,9 @@
 # agentkernel
 
+[![CI](https://github.com/gireeshvuyyuru501-design/agentkernel/actions/workflows/ci.yml/badge.svg)](https://github.com/gireeshvuyyuru501-design/agentkernel/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)
+
 A small agent runtime in Python: the loop that sits between a language model and the tools it can call.
 It handles tool calling, sandboxed code execution, memory, a deterministic policy layer with
 human-in-the-loop approval, tracing, and a scenario eval harness.
@@ -22,6 +26,28 @@ human-in-the-loop approval, tracing, and a scenario eval harness.
 | Tracing | JSONL event log per run, with secret and email redaction and a summary command. | `tracing.py` |
 | Evals | 20 JSON scenarios run the real runtime against a scripted model and check what ran, what was blocked, and how the run ended. | `evals.py`, `data/scenarios/` |
 | Providers | Scripted (offline), Anthropic Messages API, and any OpenAI-compatible endpoint (OpenAI, Ollama, vLLM). | `providers/` |
+
+## Built-in tools
+
+Every tool is a plain Python function registered with `@registry.tool(risk=...)`. The risk level feeds the
+policy engine: a policy can send every tool of a given risk level to the approver
+(`require_approval_for_risk`), and the rules in `data/policies/default.json` cap, constrain or deny
+tools per role.
+
+| Tool | Risk | What it does |
+|---|---|---|
+| `calculator` | low | Arithmetic by walking the parsed expression (no `eval`): `+ - * / // % **`, `sqrt`, `abs`, `round`, `min`, `max`, `pi`, `e`. |
+| `run_python` | medium | Runs a short program in the sandbox, 30 s timeout. Importable: `math`, `statistics`, `json`, `re`, `itertools`, `collections`, `datetime`, `decimal`, `fractions`, `random`, `textwrap`, `heapq`, `bisect`, `functools`. No files, network or shell. |
+| `memory_save` | low | Saves a note to the calling user's long-term memory (SQLite). |
+| `memory_search` | low | BM25 keyword search over that user's notes, up to 10 hits. |
+| `list_files`, `read_file` | low | Browse and read the user's private workspace. Paths cannot leave it; files over 100,000 bytes are refused. |
+| `write_file` | medium | Writes a text file in that workspace (overwrites), capped at 100,000 bytes. |
+
+Two simulated tools drive `agentkernel demo` and the eval scenarios; nothing in them moves real money:
+`lookup_account` (low) and `transfer_funds` (high). The default policy limits `transfer_funds` to 500 USD
+and 3 calls per run, and requires approval for every call.
+
+To add your own, see [Use it as a library](#use-it-as-a-library).
 
 ## Run it (Windows + VS Code)
 
@@ -50,6 +76,11 @@ macOS or Linux: `python3 -m venv .venv && source .venv/bin/activate`, then the s
 five-step workflow: save a memory, compute statistics in the sandbox, attempt a 2,500 USD transfer that
 policy blocks, then a 250 USD transfer that needs approval and gets it. Every decision is printed, and
 `--trace-dir traces` also writes the JSONL trace for `agentkernel trace summary <file>`.
+
+`agentkernel eval` runs all 20 scenarios against the real runtime. The end of that run in a VS Code
+terminal on Windows (the same eval also runs in CI on Ubuntu and Windows):
+
+![agentkernel eval on Windows: 20/20 scenarios passed](docs/eval-windows.png)
 
 ## Using a real model
 
